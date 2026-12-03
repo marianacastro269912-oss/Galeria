@@ -1,0 +1,291 @@
+/* =========================================================
+   ESTILOS BASE  ->  CELULAR
+   ========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: white;
+}
+
+header {
+  background-color: rgb(158, 17, 45);
+}
+
+/* ---------- Iconos ---------- */
+.camera-icon {
+  position: relative;
+  width: 50px;
+  height: 38px;
+  background-color: whitesmoke;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.camera-icon::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 12px;
+  width: 14px;
+  height: 6px;
+  background-color: whitesmoke;
+  border-radius: 2px 2px 0 0;
+}
+
+.camera-lens {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgb(158, 17, 45);
+  border-radius: 50%;
+  background-color: whitesmoke;
+}
+
+.user-icon {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.user-icon::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  background-color: #fff;
+  border-radius: 50%;
+}
+
+.user-icon::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 18px;
+  background-color: #fff;
+  border-radius: 50% 50% 0 0;
+}
+
+/* ---------- Header ---------- */
+.separado1 {
+  padding: 15px 12px 15px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo,
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* En celular NO se muestran el titulo ni el nombre */
+.titulo,
+.username {
+  display: none;
+}
+
+/* Elementos que solo existen en computadora */
+.solo-pc {
+  display: none;
+}
+
+/* ---------- Secciones ---------- */
+.sepadaror2 {
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.sepadaror2 button {
+  background-color: blueviolet;
+  color: white;
+  border-radius: 7px;
+  width: 70px;
+  border: none;
+  cursor: pointer;
+}
+
+/* ---------- Fotos ---------- */
+.imagenes {
+  padding: 15px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 20px;
+}
+
+.imagenes img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* ---------- Albums ---------- */
+.Orden_targetas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.targetas {
+  border-radius: 10px;
+  margin: 13px;
+  width: 95%;
+  height: 60%;
+}
+
+/* Colores de los albums (segun el diseño de Figma) */
+.targetas.viaje {
+  background-color: #3a00b8;
+  border: 4px solid #3a00b8;
+}
+
+.targetas.vacaciones {
+  background-color: #c9b53a;
+  border: 4px solid #c9b53a;
+}
+
+.targetas img {
+  height: 100px;
+  width: 95%;
+  padding: 10px;
+}
+
+.sepadaror3 {
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  color: white;
+}
+
+.sepadaror3 button {
+  background-color: rgb(158, 17, 45);
+  color: white;
+  border-radius: 7px;
+  width: 45px;
+  border: none;
+  cursor: pointer;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background-color: rgb(158, 17, 45);
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  color: white;
+  text-align: center;
+  padding: 10px;
+}
+
+
+/* =========================================================
+   COMPUTADORA  ->  pantallas de 768px o mas
+   ========================================================= */
+@media (min-width: 768px) {
+
+  /* Se activan los elementos exclusivos de computadora */
+  .solo-pc {
+    display: block;
+  }
+
+  .titulo,
+  .username {
+    display: inline;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+  .username {
+    font-weight: normal;
+  }
+
+  /* Footer pegado abajo aunque haya poco contenido */
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 30px;
+  }
+
+  /* Header mas amplio */
+  .separado1 {
+    padding: 15px 40px;
+  }
+
+  /* Titulos de seccion */
+  .sepadaror2 {
+    padding: 12px 0;
+    align-items: center;
+  }
+
+  .sepadaror2 button {
+    width: 80px;
+    height: 28px;
+  }
+
+  /* Fotos: 6 columnas, cuadradas */
+  .imagenes {
+    padding: 15px 0 25px 0;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: none;
+    gap: 20px;
+  }
+
+  .imagenes img {
+    aspect-ratio: 1 / 1;
+    height: auto;
+  }
+
+  /* Albums: 2 columnas */
+  .Orden_targetas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    padding: 15px 40px 30px 40px;
+  }
+
+  .targetas {
+    margin: 0;
+    width: 100%;
+    height: auto;
+  }
+
+  .targetas img {
+    height: 160px;
+    width: 100%;
+    padding: 10px;
+    object-fit: cover;
+    border-radius: 18px;
+  }
+
+  .sepadaror3 button {
+    width: 60px;
+  }
+}
